@@ -11,6 +11,7 @@ Accessor: `client.EventActions` · Source: `src/AmazonDataExchange/Api/EventActi
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateEventAction(CreateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateEventActionResponse`
+- **Result**: `Task<ApiResult<CreateEventActionResponse, CreateEventActionError>> CreateEventActionAsResult(CreateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEventActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceLimitExceededException([NotNullWhen(true)] out ServiceLimitExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.EventActions` · Source: `src/AmazonDataExchange/Api/EventActi
 - **Signature**: `DeleteEventAction(DeleteEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventActionId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteEventActionError>> DeleteEventActionAsResult(DeleteEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteEventActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.EventActions` · Source: `src/AmazonDataExchange/Api/EventActi
 - **Signature**: `GetEventAction(GetEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventActionId`
 - **Returns**: `GetEventActionResponse`
+- **Result**: `Task<ApiResult<GetEventActionResponse, GetEventActionError>> GetEventActionAsResult(GetEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEventActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.EventActions` · Source: `src/AmazonDataExchange/Api/EventActi
 - **Signature**: `ListEventActions(ListEventActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `eventSourceId` ← `EventSourceId`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListEventActionsResponse`
+- **Result**: `Task<ApiResult<ListEventActionsResponse, ListEventActionsError>> ListEventActionsAsResult(ListEventActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEventActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.EventActions` · Source: `src/AmazonDataExchange/Api/EventActi
 - **Signature**: `UpdateEventAction(UpdateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventActionId`
 - **Returns**: `UpdateEventActionResponse`
+- **Result**: `Task<ApiResult<UpdateEventActionResponse, UpdateEventActionError>> UpdateEventActionAsResult(UpdateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateEventActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -54,6 +54,35 @@ catch (ApiException<DeleteAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.DeleteAssetAsResult(new DeleteAssetRequest
+{
+    AssetId = "some example string",
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -72,6 +101,8 @@ catch (ApiException<DeleteAssetError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[DeleteAssetError](src/AmazonDataExchange/Errors/DeleteAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteAssetError&gt;&gt; DeleteAssetAsResult(DeleteAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -125,6 +156,35 @@ catch (ApiException<GetAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.GetAssetAsResult(new GetAssetRequest
+{
+    AssetId = "some example string",
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -143,6 +203,8 @@ catch (ApiException<GetAssetError> ex)
 **OnSuccess**: <code>[GetAssetResponse](src/AmazonDataExchange/Models/GetAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetAssetError](src/AmazonDataExchange/Errors/GetAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssetResponse, GetAssetError&gt;&gt; GetAssetAsResult(GetAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -195,6 +257,34 @@ catch (ApiException<ListRevisionAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListRevisionAssetsAsResult(new ListRevisionAssetsRequest
+{
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRevisionAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -213,6 +303,8 @@ catch (ApiException<ListRevisionAssetsError> ex)
 **OnSuccess**: <code>[ListRevisionAssetsResponse](src/AmazonDataExchange/Models/ListRevisionAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListRevisionAssetsError](src/AmazonDataExchange/Errors/ListRevisionAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRevisionAssetsResponse, ListRevisionAssetsError&gt;&gt; ListRevisionAssetsAsResult(ListRevisionAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -266,6 +358,35 @@ catch (ApiException<UpdateAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.UpdateAssetAsResult(new UpdateAssetRequest
+{
+    AssetId = "some example string",
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -284,6 +405,8 @@ catch (ApiException<UpdateAssetError> ex)
 **OnSuccess**: <code>[UpdateAssetResponse](src/AmazonDataExchange/Models/UpdateAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetError](src/AmazonDataExchange/Errors/UpdateAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssetResponse, UpdateAssetError&gt;&gt; UpdateAssetAsResult(UpdateAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -336,6 +459,30 @@ catch (ApiException<CreateDataGrantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataGrants.CreateDataGrantAsResult(new CreateDataGrantRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataGrantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -354,6 +501,8 @@ catch (ApiException<CreateDataGrantError> ex)
 **OnSuccess**: <code>[CreateDataGrantResponse](src/AmazonDataExchange/Models/CreateDataGrantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CreateDataGrantError](src/AmazonDataExchange/Errors/CreateDataGrantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataGrantResponse, CreateDataGrantError&gt;&gt; CreateDataGrantAsResult(CreateDataGrantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -405,6 +554,33 @@ catch (ApiException<DeleteDataGrantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataGrants.DeleteDataGrantAsResult(new DeleteDataGrantRequest
+{
+    DataGrantId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -423,6 +599,8 @@ catch (ApiException<DeleteDataGrantError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[DeleteDataGrantError](src/AmazonDataExchange/Errors/DeleteDataGrantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteDataGrantError&gt;&gt; DeleteDataGrantAsResult(DeleteDataGrantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -474,6 +652,33 @@ catch (ApiException<GetDataGrantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataGrants.GetDataGrantAsResult(new GetDataGrantRequest
+{
+    DataGrantId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataGrantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -492,6 +697,8 @@ catch (ApiException<GetDataGrantError> ex)
 **OnSuccess**: <code>[GetDataGrantResponse](src/AmazonDataExchange/Models/GetDataGrantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetDataGrantError](src/AmazonDataExchange/Errors/GetDataGrantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataGrantResponse, GetDataGrantError&gt;&gt; GetDataGrantAsResult(GetDataGrantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -540,6 +747,30 @@ catch (ApiException<ListDataGrantsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataGrants.ListDataGrantsAsResult(new ListDataGrantsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataGrantsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -558,6 +789,8 @@ catch (ApiException<ListDataGrantsError> ex)
 **OnSuccess**: <code>[ListDataGrantsResponse](src/AmazonDataExchange/Models/ListDataGrantsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListDataGrantsError](src/AmazonDataExchange/Errors/ListDataGrantsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataGrantsResponse, ListDataGrantsError&gt;&gt; ListDataGrantsAsResult(ListDataGrantsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -610,6 +843,30 @@ catch (ApiException<CreateDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.CreateDataSetAsResult(new CreateDataSetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -628,6 +885,8 @@ catch (ApiException<CreateDataSetError> ex)
 **OnSuccess**: <code>[CreateDataSetResponse](src/AmazonDataExchange/Models/CreateDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CreateDataSetError](src/AmazonDataExchange/Errors/CreateDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataSetResponse, CreateDataSetError&gt;&gt; CreateDataSetAsResult(CreateDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -676,6 +935,33 @@ catch (ApiException<DeleteDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.DeleteDataSetAsResult(new DeleteDataSetRequest
+{
+    DataSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -694,6 +980,8 @@ catch (ApiException<DeleteDataSetError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[DeleteDataSetError](src/AmazonDataExchange/Errors/DeleteDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteDataSetError&gt;&gt; DeleteDataSetAsResult(DeleteDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -742,6 +1030,30 @@ catch (ApiException<GetDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.GetDataSetAsResult(new GetDataSetRequest { DataSetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -760,6 +1072,8 @@ catch (ApiException<GetDataSetError> ex)
 **OnSuccess**: <code>[GetDataSetResponse](src/AmazonDataExchange/Models/GetDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetDataSetError](src/AmazonDataExchange/Errors/GetDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataSetResponse, GetDataSetError&gt;&gt; GetDataSetAsResult(GetDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -808,6 +1122,30 @@ catch (ApiException<ListDataSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.ListDataSetsAsResult(new ListDataSetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -826,6 +1164,8 @@ catch (ApiException<ListDataSetsError> ex)
 **OnSuccess**: <code>[ListDataSetsResponse](src/AmazonDataExchange/Models/ListDataSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListDataSetsError](src/AmazonDataExchange/Errors/ListDataSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataSetsResponse, ListDataSetsError&gt;&gt; ListDataSetsAsResult(ListDataSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -874,6 +1214,33 @@ catch (ApiException<UpdateDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.UpdateDataSetAsResult(new UpdateDataSetRequest
+{
+    DataSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -892,6 +1259,8 @@ catch (ApiException<UpdateDataSetError> ex)
 **OnSuccess**: <code>[UpdateDataSetResponse](src/AmazonDataExchange/Models/UpdateDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[UpdateDataSetError](src/AmazonDataExchange/Errors/UpdateDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDataSetResponse, UpdateDataSetError&gt;&gt; UpdateDataSetAsResult(UpdateDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -944,6 +1313,30 @@ catch (ApiException<CreateEventActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventActions.CreateEventActionAsResult(new CreateEventActionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEventActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -962,6 +1355,8 @@ catch (ApiException<CreateEventActionError> ex)
 **OnSuccess**: <code>[CreateEventActionResponse](src/AmazonDataExchange/Models/CreateEventActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CreateEventActionError](src/AmazonDataExchange/Errors/CreateEventActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEventActionResponse, CreateEventActionError&gt;&gt; CreateEventActionAsResult(CreateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1013,6 +1408,33 @@ catch (ApiException<DeleteEventActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventActions.DeleteEventActionAsResult(new DeleteEventActionRequest
+{
+    EventActionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1031,6 +1453,8 @@ catch (ApiException<DeleteEventActionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[DeleteEventActionError](src/AmazonDataExchange/Errors/DeleteEventActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteEventActionError&gt;&gt; DeleteEventActionAsResult(DeleteEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1082,6 +1506,33 @@ catch (ApiException<GetEventActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventActions.GetEventActionAsResult(new GetEventActionRequest
+{
+    EventActionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEventActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1100,6 +1551,8 @@ catch (ApiException<GetEventActionError> ex)
 **OnSuccess**: <code>[GetEventActionResponse](src/AmazonDataExchange/Models/GetEventActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetEventActionError](src/AmazonDataExchange/Errors/GetEventActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEventActionResponse, GetEventActionError&gt;&gt; GetEventActionAsResult(GetEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1148,6 +1601,30 @@ catch (ApiException<ListEventActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventActions.ListEventActionsAsResult(new ListEventActionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEventActionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1166,6 +1643,8 @@ catch (ApiException<ListEventActionsError> ex)
 **OnSuccess**: <code>[ListEventActionsResponse](src/AmazonDataExchange/Models/ListEventActionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListEventActionsError](src/AmazonDataExchange/Errors/ListEventActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEventActionsResponse, ListEventActionsError&gt;&gt; ListEventActionsAsResult(ListEventActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1217,6 +1696,33 @@ catch (ApiException<UpdateEventActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventActions.UpdateEventActionAsResult(new UpdateEventActionRequest
+{
+    EventActionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEventActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1235,6 +1741,8 @@ catch (ApiException<UpdateEventActionError> ex)
 **OnSuccess**: <code>[UpdateEventActionResponse](src/AmazonDataExchange/Models/UpdateEventActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[UpdateEventActionError](src/AmazonDataExchange/Errors/UpdateEventActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEventActionResponse, UpdateEventActionError&gt;&gt; UpdateEventActionAsResult(UpdateEventActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1287,6 +1795,30 @@ catch (ApiException<CancelJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.CancelJobAsResult(new CancelJobRequest { JobId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1305,6 +1837,8 @@ catch (ApiException<CancelJobError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CancelJobError](src/AmazonDataExchange/Errors/CancelJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CancelJobError&gt;&gt; CancelJobAsResult(CancelJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1353,6 +1887,30 @@ catch (ApiException<CreateJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.CreateJobAsResult(new CreateJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1371,6 +1929,8 @@ catch (ApiException<CreateJobError> ex)
 **OnSuccess**: <code>[CreateJobResponse](src/AmazonDataExchange/Models/CreateJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CreateJobError](src/AmazonDataExchange/Errors/CreateJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateJobResponse, CreateJobError&gt;&gt; CreateJobAsResult(CreateJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1419,6 +1979,30 @@ catch (ApiException<GetJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.GetJobAsResult(new GetJobRequest { JobId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1437,6 +2021,8 @@ catch (ApiException<GetJobError> ex)
 **OnSuccess**: <code>[GetJobResponse](src/AmazonDataExchange/Models/GetJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetJobError](src/AmazonDataExchange/Errors/GetJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetJobResponse, GetJobError&gt;&gt; GetJobAsResult(GetJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1485,6 +2071,30 @@ catch (ApiException<ListJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListJobsAsResult(new ListJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1503,6 +2113,8 @@ catch (ApiException<ListJobsError> ex)
 **OnSuccess**: <code>[ListJobsResponse](src/AmazonDataExchange/Models/ListJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListJobsError](src/AmazonDataExchange/Errors/ListJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobsResponse, ListJobsError&gt;&gt; ListJobsAsResult(ListJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1551,6 +2163,30 @@ catch (ApiException<StartJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartJobAsResult(new StartJobRequest { JobId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1569,6 +2205,8 @@ catch (ApiException<StartJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[StartJobError](src/AmazonDataExchange/Errors/StartJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartJobError&gt;&gt; StartJobAsResult(StartJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1624,6 +2262,33 @@ catch (ApiException<AcceptDataGrantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AcceptDataGrantAsResult(new AcceptDataGrantRequest
+{
+    DataGrantArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AcceptDataGrantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1642,6 +2307,8 @@ catch (ApiException<AcceptDataGrantError> ex)
 **OnSuccess**: <code>[AcceptDataGrantResponse](src/AmazonDataExchange/Models/AcceptDataGrantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[AcceptDataGrantError](src/AmazonDataExchange/Errors/AcceptDataGrantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AcceptDataGrantResponse, AcceptDataGrantError&gt;&gt; AcceptDataGrantAsResult(AcceptDataGrantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1693,6 +2360,33 @@ catch (ApiException<GetReceivedDataGrantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetReceivedDataGrantAsResult(new GetReceivedDataGrantRequest
+{
+    DataGrantArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetReceivedDataGrantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1711,6 +2405,8 @@ catch (ApiException<GetReceivedDataGrantError> ex)
 **OnSuccess**: <code>[GetReceivedDataGrantResponse](src/AmazonDataExchange/Models/GetReceivedDataGrantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetReceivedDataGrantError](src/AmazonDataExchange/Errors/GetReceivedDataGrantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetReceivedDataGrantResponse, GetReceivedDataGrantError&gt;&gt; GetReceivedDataGrantAsResult(GetReceivedDataGrantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1759,6 +2455,30 @@ catch (ApiException<ListReceivedDataGrantsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListReceivedDataGrantsAsResult(new ListReceivedDataGrantsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReceivedDataGrantsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1777,6 +2497,8 @@ catch (ApiException<ListReceivedDataGrantsError> ex)
 **OnSuccess**: <code>[ListReceivedDataGrantsResponse](src/AmazonDataExchange/Models/ListReceivedDataGrantsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListReceivedDataGrantsError](src/AmazonDataExchange/Errors/ListReceivedDataGrantsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReceivedDataGrantsResponse, ListReceivedDataGrantsError&gt;&gt; ListReceivedDataGrantsAsResult(ListReceivedDataGrantsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1829,6 +2551,34 @@ catch (ApiException<RevokeRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RevokeRevisionAsResult(new RevokeRevisionRequest
+{
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevokeRevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1847,6 +2597,8 @@ catch (ApiException<RevokeRevisionError> ex)
 **OnSuccess**: <code>[RevokeRevisionResponse](src/AmazonDataExchange/Models/RevokeRevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[RevokeRevisionError](src/AmazonDataExchange/Errors/RevokeRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevokeRevisionResponse, RevokeRevisionError&gt;&gt; RevokeRevisionAsResult(RevokeRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1900,6 +2652,35 @@ catch (ApiException<SendApiAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendApiAssetAsResult(new SendApiAssetRequest
+{
+    XAmznDataexchangeAssetId = "some example string",
+    XAmznDataexchangeDataSetId = "some example string",
+    XAmznDataexchangeRevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendApiAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1918,6 +2699,8 @@ catch (ApiException<SendApiAssetError> ex)
 **OnSuccess**: <code>[SendApiAssetResponse](src/AmazonDataExchange/Models/SendApiAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[SendApiAssetError](src/AmazonDataExchange/Errors/SendApiAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendApiAssetResponse, SendApiAssetError&gt;&gt; SendApiAssetAsResult(SendApiAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1969,6 +2752,33 @@ catch (ApiException<SendDataSetNotificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendDataSetNotificationAsResult(new SendDataSetNotificationRequest
+{
+    DataSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1987,6 +2797,8 @@ catch (ApiException<SendDataSetNotificationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[SendDataSetNotificationError](src/AmazonDataExchange/Errors/SendDataSetNotificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendDataSetNotificationError&gt;&gt; SendDataSetNotificationAsResult(SendDataSetNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2042,6 +2854,33 @@ catch (ApiException<CreateRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Revisions.CreateRevisionAsResult(new CreateRevisionRequest
+{
+    DataSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2060,6 +2899,8 @@ catch (ApiException<CreateRevisionError> ex)
 **OnSuccess**: <code>[CreateRevisionResponse](src/AmazonDataExchange/Models/CreateRevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[CreateRevisionError](src/AmazonDataExchange/Errors/CreateRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRevisionResponse, CreateRevisionError&gt;&gt; CreateRevisionAsResult(CreateRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2112,6 +2953,34 @@ catch (ApiException<DeleteRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Revisions.DeleteRevisionAsResult(new DeleteRevisionRequest
+{
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2130,6 +2999,8 @@ catch (ApiException<DeleteRevisionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[DeleteRevisionError](src/AmazonDataExchange/Errors/DeleteRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRevisionError&gt;&gt; DeleteRevisionAsResult(DeleteRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2182,6 +3053,34 @@ catch (ApiException<GetRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Revisions.GetRevisionAsResult(new GetRevisionRequest
+{
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2200,6 +3099,8 @@ catch (ApiException<GetRevisionError> ex)
 **OnSuccess**: <code>[GetRevisionResponse](src/AmazonDataExchange/Models/GetRevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[GetRevisionError](src/AmazonDataExchange/Errors/GetRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRevisionResponse, GetRevisionError&gt;&gt; GetRevisionAsResult(GetRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2251,6 +3152,33 @@ catch (ApiException<ListDataSetRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Revisions.ListDataSetRevisionsAsResult(new ListDataSetRevisionsRequest
+{
+    DataSetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataSetRevisionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2269,6 +3197,8 @@ catch (ApiException<ListDataSetRevisionsError> ex)
 **OnSuccess**: <code>[ListDataSetRevisionsResponse](src/AmazonDataExchange/Models/ListDataSetRevisionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[ListDataSetRevisionsError](src/AmazonDataExchange/Errors/ListDataSetRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataSetRevisionsResponse, ListDataSetRevisionsError&gt;&gt; ListDataSetRevisionsAsResult(ListDataSetRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2321,6 +3251,34 @@ catch (ApiException<UpdateRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Revisions.UpdateRevisionAsResult(new UpdateRevisionRequest
+{
+    DataSetId = "some example string",
+    RevisionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRevisionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2339,6 +3297,8 @@ catch (ApiException<UpdateRevisionError> ex)
 **OnSuccess**: <code>[UpdateRevisionResponse](src/AmazonDataExchange/Models/UpdateRevisionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[UpdateRevisionError](src/AmazonDataExchange/Errors/UpdateRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRevisionResponse, UpdateRevisionError&gt;&gt; UpdateRevisionAsResult(UpdateRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2391,6 +3351,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2409,6 +3393,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonDataExchange/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDataExchange/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, RawError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2454,6 +3440,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2472,6 +3479,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDataExchange/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RawError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2521,6 +3530,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2539,6 +3573,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataExchange/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDataExchange/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RawError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

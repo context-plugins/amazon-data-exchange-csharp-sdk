@@ -54,6 +54,32 @@ public sealed class DataGrants
             cancellationToken);
 
     /// <summary>
+    /// Create Data Grant
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateDataGrantResponse"/> of <see cref="CreateDataGrantError"/> instance.</returns>
+    /// <remarks>
+    /// This operation creates a data grant.
+    /// </remarks>
+    public Task<ApiResult<CreateDataGrantResponse, CreateDataGrantError>> CreateDataGrantAsResult(CreateDataGrantRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/data-grants"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateDataGrantResponse>(),
+            CreateDataGrantError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Data Grant
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class DataGrants
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/data-grants/{DataGrantId}"),
+            [new TemplateParam("DataGrantId", request.DataGrantId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeleteDataGrantError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Data Grant
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteDataGrantError"/> instance.</returns>
+    /// <remarks>
+    /// This operation deletes a data grant.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteDataGrantError>> DeleteDataGrantAsResult(DeleteDataGrantRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/data-grants/{DataGrantId}"),
             [new TemplateParam("DataGrantId", request.DataGrantId)],
             [],
@@ -108,6 +160,32 @@ public sealed class DataGrants
             cancellationToken);
 
     /// <summary>
+    /// Get Data Grant
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetDataGrantResponse"/> of <see cref="GetDataGrantError"/> instance.</returns>
+    /// <remarks>
+    /// This operation returns information about a data grant.
+    /// </remarks>
+    public Task<ApiResult<GetDataGrantResponse, GetDataGrantError>> GetDataGrantAsResult(GetDataGrantRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/data-grants/{DataGrantId}"),
+            [new TemplateParam("DataGrantId", request.DataGrantId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetDataGrantResponse>(),
+            GetDataGrantError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Data Grants
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class DataGrants
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/data-grants"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListDataGrantsResponse>(),
+            ListDataGrantsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Data Grants
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListDataGrantsResponse"/> of <see cref="ListDataGrantsError"/> instance.</returns>
+    /// <remarks>
+    /// This operation returns information about all data grants.
+    /// </remarks>
+    public Task<ApiResult<ListDataGrantsResponse, ListDataGrantsError>> ListDataGrantsAsResult(ListDataGrantsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/data-grants"),
             [],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
